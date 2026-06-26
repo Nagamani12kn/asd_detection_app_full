@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ASD Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>ASD Detection</h2>
+    <p>Upload Image to Predict</p>
+
+    <form id="form">
+        <input type="file" id="image" accept="image/*" required>
+        <button type="button" onclick="predict()">Predict</button>
+    </form>
+
+    <div id="result" style="margin-top:20px; font-size:20px;"></div>
+</div>
+
+<script>
+function predict() {
+    let file = document.getElementById("image").files[0];
+
+    if (!file) {
+        alert("Please upload an image!");
+        return;
+    }
+
+    let formData = new FormData();
+    formData.append("image", file);
+
+    fetch("/predict", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerHTML =
+            "Result: <b>" + data.class.toUpperCase() + "</b>";
+    });
+}
+</script>
+
+</body>
+</html>
